@@ -1,17 +1,17 @@
 # Python / uv
-.venv/
+/.venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
-.pytest_cache/
-dist/
-build/
+/.pytest_cache/
+/dist/
+/build/
 
-# Local downloaded ASR models (large binaries)
-models/
+# Local downloaded ASR models (large binaries at repo root)
+/models/
 
-# User generated transcripts, summaries, and local secrets/config
-notes/
-config.json
-.env
+# User generated transcripts, summaries, and local secrets/config at repo root
+/notes/
+/config.json
+/.env
 *.log
