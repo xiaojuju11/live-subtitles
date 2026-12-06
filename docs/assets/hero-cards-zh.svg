@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="100%">
+  <defs>
+    <clipPath id="leftCardClip">
+      <rect x="12" y="10" width="456" height="368" rx="16" />
+    </clipPath>
+    <clipPath id="rightCardClip">
+      <rect x="492" y="10" width="456" height="368" rx="16" />
+    </clipPath>
+    <style>
+      .eyebrow { font: 600 12px 'Segoe UI', 'Microsoft YaHei UI', system-ui, sans-serif; letter-spacing: 1.6px; fill: #78716C; }
+      .title { font: 800 28px 'Microsoft YaHei UI', 'PingFang SC', 'Segoe UI', system-ui, sans-serif; fill: #18181B; }
+      .desc { font: 500 14.5px 'Microsoft YaHei UI', 'PingFang SC', 'Segoe UI', system-ui, sans-serif; fill: #3F3F46; }
+      .muted { font: 400 13.5px 'Microsoft YaHei UI', 'PingFang SC', 'Segoe UI', system-ui, sans-serif; fill: #71717A; }
+      .stat-gold { font: 800 32px 'Segoe UI', 'Microsoft YaHei UI', system-ui, sans-serif; fill: #B45309; }
+      .stat-slate { font: 800 30px 'Segoe UI', 'Microsoft YaHei UI', system-ui, sans-serif; fill: #334155; }
+      .stat-vs { font: 600 15px 'Segoe UI', system-ui, sans-serif; fill: #78716C; }
+      .sub-label { font: 600 11.5px 'Segoe UI', 'Microsoft YaHei UI', system-ui, sans-serif; letter-spacing: 1.2px; fill: #78716C; }
+    </style>
+  </defs>
+
+  <!-- Left Card -->
+  <g clip-path="url(#leftCardClip)">
+    <rect x="12" y="10" width="456" height="368" rx="16" fill="#FAF9F5" />
+    <rect x="12" y="10" width="456" height="7" fill="#F59E0B" />
+  </g>
+  <rect x="12" y="10" width="456" height="368" rx="16" fill="none" stroke="#E5E0D5" stroke-width="1.5" />
+
+  <text x="40" y="54" class="eyebrow">SILENT CAPTURE · CPU OFFLINE</text>
+  <text x="40" y="96" class="title">免戴耳机 · 真静音字幕</text>
+  <text x="40" y="130" class="desc">Windows 原生进程级音频内录，仅静音目标视频软件，</text>
+  <text x="40" y="153" class="desc">不影响系统其他声音，后台照常流式逐字出字幕。</text>
+  <text x="40" y="182" class="muted">纯本地离线推理 · 零显卡要求 · 免装虚拟声卡驱动</text>
+
+  <line x1="40" y1="206" x2="440" y2="206" stroke="#E7E5E4" stroke-width="1" />
+
+  <text x="40" y="232" class="sub-label">轻薄本纯 CPU 实时解码对比</text>
+  <text x="40" y="274" class="stat-gold">~0.06x</text>
+  <text x="160" y="272" class="stat-vs">vs</text>
+  <text x="186" y="274" class="stat-slate">1.0x 实时线</text>
+  <text x="40" y="300" class="desc">10 秒讲课语音仅需约 0.5 秒 CPU 计算（Paraformer int8）</text>
+
+  <text x="40" y="346" class="stat-gold">0 独显</text>
+  <text x="40" y="366" class="muted">离线免费无限听</text>
+
+  <text x="235" y="346" class="stat-gold">~227 MB</text>
+  <text x="235" y="366" class="muted">国内镜像极速直连</text>
+
+  <!-- Right Card -->
+  <g clip-path="url(#rightCardClip)">
+    <rect x="492" y="10" width="456" height="368" rx="16" fill="#FAF9F5" />
+    <rect x="492" y="10" width="456" height="7" fill="#F59E0B" />
+  </g>
+  <rect x="492" y="10" width="456" height="368" rx="16" fill="none" stroke="#E5E0D5" stroke-width="1.5" />
+
+  <text x="520" y="54" class="eyebrow">VISUAL LECTURE NOTES · DUAL MARKDOWN</text>
+  <text x="520" y="96" class="title">干净截图 · 双 MD 成稿</text>
+  <text x="520" y="130" class="desc">每句定稿实时刷盘防丢失，一键零遮挡抓课件截图嵌入，</text>
+  <text x="520" y="153" class="desc">课后自动分段提炼大纲、核心公式与时间线索引。</text>
+
+  <line x1="520" y1="180" x2="920" y2="180" stroke="#E7E5E4" stroke-width="1" />
+
+  <text x="520" y="206" class="sub-label">课后 AI 总结平均开销</text>
+  <text x="520" y="246" class="stat-gold">~¥0.02 / 小时</text>
+  <text x="520" y="270" class="desc">兼容 DeepSeek、通义千问、OpenAI 等任意接口（可选）</text>
+
+  <line x1="520" y1="292" x2="920" y2="292" stroke="#E7E5E4" stroke-width="1" />
+
+  <text x="520" y="316" class="sub-label">全屏盲操热键 · 零遮挡纯净体验</text>
+  <text x="520" y="352" class="stat-gold">Alt+P  ·  Alt+L</text>
+  <text x="520" y="370" class="muted">5ms 自动隐藏字幕截净图嵌 MD · 无闪烁鼠标点击穿透</text>
+</svg>

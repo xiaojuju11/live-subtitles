@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="100%">
+  <defs>
+    <clipPath id="leftCardClipEn">
+      <rect x="12" y="10" width="456" height="368" rx="16" />
+    </clipPath>
+    <clipPath id="rightCardClipEn">
+      <rect x="492" y="10" width="456" height="368" rx="16" />
+    </clipPath>
+    <style>
+      .eyebrow { font: 600 12px 'Segoe UI', system-ui, -apple-system, sans-serif; letter-spacing: 1.6px; fill: #78716C; }
+      .title { font: 800 27px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #18181B; }
+      .desc { font: 500 14.5px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #3F3F46; }
+      .muted { font: 400 13.5px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #71717A; }
+      .stat-gold { font: 800 31px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #B45309; }
+      .stat-slate { font: 800 29px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #334155; }
+      .stat-vs { font: 600 15px 'Segoe UI', system-ui, sans-serif; fill: #78716C; }
+      .sub-label { font: 600 11.5px 'Segoe UI', system-ui, -apple-system, sans-serif; letter-spacing: 1.2px; fill: #78716C; }
+    </style>
+  </defs>
+
+  <!-- Left Card -->
+  <g clip-path="url(#leftCardClipEn)">
+    <rect x="12" y="10" width="456" height="368" rx="16" fill="#FAF9F5" />
+    <rect x="12" y="10" width="456" height="7" fill="#F59E0B" />
+  </g>
+  <rect x="12" y="10" width="456" height="368" rx="16" fill="none" stroke="#E5E0D5" stroke-width="1.5" />
+
+  <text x="40" y="54" class="eyebrow">SILENT CAPTURE · CPU OFFLINE</text>
+  <text x="40" y="95" class="title">MUTE THE APP, READ LIVE</text>
+  <text x="40" y="128" class="desc">Tap per-process Windows audio upstream of app mute.</text>
+  <text x="40" y="151" class="desc">Zero speaker sound, zero headphones, live captions.</text>
+  <text x="40" y="180" class="muted">Runs 100% offline on CPU · No GPU · No virtual cable</text>
+
+  <line x1="40" y1="205" x2="440" y2="205" stroke="#E7E5E4" stroke-width="1" />
+
+  <text x="40" y="231" class="sub-label">REAL-TIME FACTOR ON LAPTOP CPU</text>
+  <text x="40" y="273" class="stat-gold">~0.06x</text>
+  <text x="158" y="271" class="stat-vs">vs</text>
+  <text x="184" y="273" class="stat-slate">1.0x real-time</text>
+  <text x="40" y="299" class="desc">10s of speech decoded in ~0.5s (Paraformer int8 + VAD)</text>
+
+  <text x="40" y="345" class="stat-gold">$0 / hr</text>
+  <text x="40" y="365" class="muted">Unlimited local ASR</text>
+
+  <text x="235" y="345" class="stat-gold">~227 MB</text>
+  <text x="235" y="365" class="muted">Compact int8 weights</text>
+
+  <!-- Right Card -->
+  <g clip-path="url(#rightCardClipEn)">
+    <rect x="492" y="10" width="456" height="368" rx="16" fill="#FAF9F5" />
+    <rect x="492" y="10" width="456" height="7" fill="#F59E0B" />
+  </g>
+  <rect x="492" y="10" width="456" height="368" rx="16" fill="none" stroke="#E5E0D5" stroke-width="1.5" />
+
+  <text x="520" y="54" class="eyebrow">VISUAL LECTURE NOTES · DUAL MARKDOWN</text>
+  <text x="520" y="95" class="title">BUILT FOR LECTURES</text>
+  <text x="520" y="128" class="desc">Crash-safe raw transcripts, clean slide snapshots,</text>
+  <text x="520" y="151" class="desc">and structured AI study guides in two .md files.</text>
+
+  <line x1="520" y1="180" x2="920" y2="180" stroke="#E7E5E4" stroke-width="1" />
+
+  <text x="520" y="206" class="sub-label">POST-CLASS AI SUMMARY COST</text>
+  <text x="520" y="246" class="stat-gold">~$0.003 / hr</text>
+  <text x="520" y="270" class="desc">Works with DeepSeek, Qwen, OpenAI, or any compatible API</text>
+
+  <line x1="520" y1="292" x2="920" y2="292" stroke="#E7E5E4" stroke-width="1" />
+
+  <text x="520" y="316" class="sub-label">ZERO-OCCLUSION GLOBAL HOTKEYS</text>
+  <text x="520" y="352" class="stat-gold">Alt+P  ·  Alt+L</text>
+  <text x="520" y="370" class="muted">Clean slide capture into Markdown · Flicker-free click-through</text>
+</svg>
