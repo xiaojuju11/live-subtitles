@@ -32,8 +32,15 @@ jobs:
             --name LiveSubtitles `
             --paths src `
             --collect-all sherpa_onnx `
+            --collect-all sherpa_onnx_core `
             --collect-all proctap `
+            --hidden-import comtypes `
+            --hidden-import pycaw.pycaw `
+            --hidden-import pyaudiowpatch `
+            --hidden-import openai `
             src/live_subtitles/__main__.py
+          Copy-Item README.md dist/LiveSubtitles/README.md
+          Copy-Item LICENSE dist/LiveSubtitles/LICENSE
           Compress-Archive -Path dist/LiveSubtitles/* -DestinationPath LiveSubtitles-Windows-x64.zip
 
       - name: Upload artifact

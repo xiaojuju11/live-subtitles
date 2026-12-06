@@ -5,6 +5,7 @@ from datetime import datetime
 import logging
 import os
 from pathlib import Path
+import sys
 import threading
 import time
 
@@ -36,6 +37,8 @@ logger = logging.getLogger(__name__)
 
 
 def resolve_base_dir() -> Path:
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
     candidate = Path(__file__).resolve().parents[2]
     if (candidate / "pyproject.toml").is_file():
         return candidate

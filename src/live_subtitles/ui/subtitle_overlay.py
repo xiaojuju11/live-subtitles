@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import deque
+import os
 
 from PySide6.QtCore import QPoint, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath
@@ -222,7 +223,8 @@ class SubtitleOverlayWindow(QWidget):
         self._is_locked = bool(locked)
         self.top_bar_widget.setVisible(not self._is_locked)
         self.grip.setVisible(not self._is_locked)
-        set_window_click_through(int(self.winId()), self._is_locked)
+        if self.isVisible() and os.environ.get("QT_QPA_PLATFORM") != "offscreen":
+            set_window_click_through(int(self.winId()), self._is_locked)
         if self._is_locked:
             self.set_status(
                 f"🔒 鼠标穿透已锁定 · 按 {self._config.hotkey_lock} 或右键右下角托盘图标解锁"
@@ -231,6 +233,11 @@ class SubtitleOverlayWindow(QWidget):
             self.set_status("已解锁鼠标穿透")
         self.lock_toggled.emit(self._is_locked)
         self.update()
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        if self._is_locked and os.environ.get("QT_QPA_PLATFORM") != "offscreen":
+            set_window_click_through(int(self.winId()), True)
 
     def apply_config(self, config: AppConfig) -> None:
         self._config = config
