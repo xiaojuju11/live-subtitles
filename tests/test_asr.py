@@ -2,7 +2,7 @@ from pathlib import Path
 import time
 import numpy as np
 
-from live_subtitles.asr.model_manager import ModelManager, ModelPaths
+from live_subtitles.asr.model_manager import DownloadCandidate, ModelManager, ModelPaths
 from live_subtitles.asr.engine import StreamingASREngine, SubtitleEvent
 
 
@@ -86,6 +86,52 @@ def test_model_manager_readiness_detection(tmp_path: Path):
     assert paths.encoder.name == "encoder.int8.onnx"
     assert paths.decoder.name == "decoder.int8.onnx"
     assert paths.punct_model is None
+
+
+def test_model_manager_fallback_and_range_resume(tmp_path: Path):
+    import io
+    import urllib.error
+
+    dest = tmp_path / "sample.onnx"
+    part = tmp_path / "sample.onnx.part"
+    part.write_bytes(b"HELLO_")  # 6 bytes already downloaded
+
+    seen_calls: list[tuple[str, str | None, bool]] = []
+
+    class FakeResp:
+        def __init__(self, payload: bytes, status: int = 206):
+            self._buf = io.BytesIO(payload)
+            self.status = status
+            self.headers = {"Content-Length": str(len(payload))}
+
+        def read(self, n: int = -1) -> bytes:
+            return self._buf.read(n)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_a):
+            return False
+
+    def fake_open(req, bypass_proxy: bool, timeout: float):
+        seen_calls.append((req.full_url, req.get_header("Range"), bypass_proxy))
+        if "mirror-bad" in req.full_url:
+            raise urllib.error.URLError("mirror down")
+        return FakeResp(b"WORLD", status=206)
+
+    ModelManager._download_candidates(
+        candidates=[
+            DownloadCandidate("https://mirror-bad.example/sample.onnx", bypass_proxy=True),
+            DownloadCandidate("https://good.example/sample.onnx", bypass_proxy=False),
+        ],
+        dest=dest,
+        label="测试模型",
+        opener_fn=fake_open,
+    )
+    assert dest.read_bytes() == b"HELLO_WORLD"
+    assert not part.exists()
+    assert seen_calls[0][2] is True
+    assert seen_calls[-1][1] == "bytes=6-"
 
 
 def test_streaming_engine_emits_partials_and_punctuated_final():
