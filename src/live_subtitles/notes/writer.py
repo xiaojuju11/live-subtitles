@@ -96,6 +96,31 @@ class RawTranscriptWriter:
             self._fp.flush()
             self._line_count += 1
 
+    def append_translation(self, translated_text: str) -> None:
+        clean = (translated_text or "").strip()
+        if not clean:
+            return
+        with self._lock:
+            if self._closed:
+                return
+            self._fp.write(f"  > 🌐 {clean}\n")
+            self._fp.flush()
+
+    def append_qa_note(self, timestamp_str: str, question: str, answer: str) -> None:
+        q = (question or "").strip()
+        a = (answer or "").strip()
+        if not q or not a:
+            return
+        indented_a = "\n".join(f"  > {line}" for line in a.splitlines())
+        with self._lock:
+            if self._closed:
+                return
+            self._fp.write(
+                f"\n- **[{timestamp_str}]** 💡 **随堂速问**：{q}\n\n{indented_a}\n\n"
+            )
+            self._fp.flush()
+            self._line_count += 1
+
     def close(self, ended_at: datetime | None = None) -> Path:
         with self._lock:
             if self._closed:

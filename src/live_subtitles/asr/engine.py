@@ -11,6 +11,7 @@ from typing import Any, Callable
 import numpy as np
 
 from live_subtitles.asr.model_manager import ModelPaths
+from live_subtitles.asr.vocabulary import VocabularyProcessor
 
 logger = logging.getLogger(__name__)
 
@@ -40,12 +41,14 @@ class StreamingASREngine:
         recognizer: Any,
         vad: Any | None = None,
         punctuator: Any | None = None,
+        vocabulary: VocabularyProcessor | None = None,
         max_utterance_seconds: float = 12.0,
         on_event: Callable[[SubtitleEvent], None] | None = None,
     ) -> None:
         self._recognizer = recognizer
         self._vad = vad
         self._punctuator = punctuator
+        self._vocabulary = vocabulary
         self._max_utterance_samples = max(1600, int(max_utterance_seconds * SAMPLE_RATE))
         self._on_event = on_event
 
@@ -126,6 +129,8 @@ class StreamingASREngine:
     def _emit(self, text: str, is_final: bool, ts: str) -> None:
         if self._on_event is None or not text:
             return
+        if self._vocabulary is not None:
+            text = self._vocabulary.apply_text_corrections(text)
         try:
             self._on_event(SubtitleEvent(text=text, is_final=is_final, timestamp_str=ts))
         except Exception:
@@ -243,6 +248,7 @@ def create_sherpa_engine(
     paths: ModelPaths,
     num_threads: int = 3,
     max_utterance_seconds: float = 12.0,
+    vocabulary: VocabularyProcessor | None = None,
     on_event: Callable[[SubtitleEvent], None] | None = None,
 ) -> StreamingASREngine:
     """Create a production StreamingASREngine backed by local sherpa-onnx models."""
@@ -294,6 +300,7 @@ def create_sherpa_engine(
         recognizer=recognizer,
         vad=vad,
         punctuator=punctuator,
+        vocabulary=vocabulary,
         max_utterance_seconds=max_utterance_seconds,
         on_event=on_event,
     )
