@@ -77,6 +77,25 @@ class RawTranscriptWriter:
             self._fp.flush()
             self._line_count += 1
 
+    def append_screenshot(
+        self,
+        timestamp_str: str,
+        image_rel_path: str,
+        caption: str = "课堂截图",
+    ) -> None:
+        rel = (image_rel_path or "").strip().replace("\\", "/")
+        if not rel:
+            return
+        with self._lock:
+            if self._closed:
+                return
+            self._fp.write(
+                f"- **[{timestamp_str}]** 📸 **{caption}**\n\n"
+                f"  ![{caption} {timestamp_str}]({rel})\n\n"
+            )
+            self._fp.flush()
+            self._line_count += 1
+
     def close(self, ended_at: datetime | None = None) -> Path:
         with self._lock:
             if self._closed:
