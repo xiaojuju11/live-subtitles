@@ -28,6 +28,12 @@ class AppConfig:
     auto_mute_target: bool = True
     overlay_opacity: float = 0.78
     font_size: int = 20
+    theme: str = "midnight"  # "midnight" | "cinema" | "light"
+    enable_global_hotkeys: bool = True
+    hotkey_lock: str = "Alt+L"
+    hotkey_screenshot: str = "Alt+P"
+    hotkey_mute: str = "Alt+M"
+    hotkey_visibility: str = "Alt+H"
     llm_base_url: str = "https://api.deepseek.com/v1"
     llm_api_key: str = ""
     llm_model: str = "deepseek-chat"

@@ -70,6 +70,7 @@ def test_capture_clean_screenshot_restores_overlay_and_writes_markdown(tmp_path:
     assert shot_path.stat().st_size > 0
     # Overlay opacity must be restored after capture
     assert abs(overlay.windowOpacity() - 0.85) < 0.02
+    overlay.close()
 
     writer = RawTranscriptWriter(
         notes_dir=tmp_path,

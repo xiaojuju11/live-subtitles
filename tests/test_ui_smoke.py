@@ -9,7 +9,6 @@ from live_subtitles.config import AppConfig
 from live_subtitles.ui.settings_dialog import SettingsDialog
 from live_subtitles.ui.subtitle_overlay import SubtitleOverlayWindow
 
-
 _QAPP: QApplication | None = None
 
 
@@ -23,9 +22,9 @@ def _get_qapp() -> QApplication:
     return app
 
 
-def test_subtitle_overlay_displays_partial_and_final_lines():
+def test_subtitle_overlay_displays_partial_final_and_pure_lock_mode():
     _get_qapp()
-    cfg = AppConfig(font_size=22, overlay_opacity=0.8)
+    cfg = AppConfig(font_size=22, overlay_opacity=0.8, theme="cinema")
     win = SubtitleOverlayWindow(config=cfg)
     try:
         win.set_audio_apps(
@@ -52,11 +51,19 @@ def test_subtitle_overlay_displays_partial_and_final_lines():
         displayed = win.current_display_text()
         assert "第一句定稿内容。" in displayed
         assert "第二句正在讲" in displayed
+
+        # Test click-through pure subtitle lock mode hides top toolbar and unlocks cleanly
+        win.set_locked_click_through(True)
+        assert win.is_locked is True
+        assert win.top_bar_widget.isHidden() is True
+        win.set_locked_click_through(False)
+        assert win.is_locked is False
+        assert win.top_bar_widget.isHidden() is False
     finally:
         win.close()
 
 
-def test_settings_dialog_updates_config():
+def test_settings_dialog_updates_config_and_theme():
     _get_qapp()
     cfg = AppConfig(font_size=20, asr_threads=3, llm_model="deepseek-chat")
     dlg = SettingsDialog(config=cfg, models_ready=False)
@@ -64,9 +71,12 @@ def test_settings_dialog_updates_config():
         dlg.font_size_spin.setValue(26)
         dlg.threads_spin.setValue(4)
         dlg.model_edit.setText("qwen-plus")
+        idx = dlg.theme_combo.findData("cinema")
+        dlg.theme_combo.setCurrentIndex(idx)
         updated = dlg.build_updated_config()
         assert updated.font_size == 26
         assert updated.asr_threads == 4
         assert updated.llm_model == "qwen-plus"
+        assert updated.theme == "cinema"
     finally:
         dlg.close()

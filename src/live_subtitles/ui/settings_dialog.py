@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from pathlib import Path
-from typing import Callable
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
@@ -41,13 +39,13 @@ class SettingsDialog(QDialog):
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle("设置 - 静默实时字幕与课堂笔记")
-        self.resize(620, 650)
+        self.resize(640, 700)
         self._base_config = config
 
         root = QVBoxLayout(self)
 
         # --- Group 1: ASR & Audio Capture ---
-        asr_group = QGroupBox("音频捕获与本地语音识别（CPU 免费离线）")
+        asr_group = QGroupBox("音频捕获与本地语音识别（CPU 免费离线 · 国内极速镜像）")
         asr_form = QFormLayout(asr_group)
 
         self.capture_mode_combo = QComboBox()
@@ -76,7 +74,7 @@ class SettingsDialog(QDialog):
 
         model_row = QHBoxLayout()
         self.model_status_label = QLabel()
-        self.download_btn = QPushButton("一键下载/补全模型")
+        self.download_btn = QPushButton("一键极速下载/补全模型")
         self.download_btn.clicked.connect(self.download_models_requested.emit)
         model_row.addWidget(self.model_status_label, 1)
         model_row.addWidget(self.download_btn)
@@ -90,9 +88,17 @@ class SettingsDialog(QDialog):
         self.set_models_ready(models_ready)
         root.addWidget(asr_group)
 
-        # --- Group 2: Subtitle Overlay & Storage ---
-        ui_group = QGroupBox("悬浮窗外观与笔记存放")
+        # --- Group 2: Subtitle Overlay, Themes & Global Hotkeys ---
+        ui_group = QGroupBox("悬浮窗主题、全局热键与笔记存放")
         ui_form = QFormLayout(ui_group)
+
+        self.theme_combo = QComboBox()
+        self.theme_combo.addItem("暗夜毛玻璃 (Midnight)", "midnight")
+        self.theme_combo.addItem("电影黑金 (Cinema Gold)", "cinema")
+        self.theme_combo.addItem("护眼浅色 (Light Paper)", "light")
+        t_idx = self.theme_combo.findData(config.theme)
+        self.theme_combo.setCurrentIndex(max(0, t_idx))
+        ui_form.addRow("配色主题：", self.theme_combo)
 
         self.font_size_spin = QSpinBox()
         self.font_size_spin.setRange(12, 48)
@@ -111,6 +117,13 @@ class SettingsDialog(QDialog):
         opacity_row.addWidget(self.opacity_slider, 1)
         opacity_row.addWidget(self.opacity_value_label)
         ui_form.addRow("背景不透明度：", opacity_row)
+
+        self.hotkeys_check = QCheckBox(
+            f"启用全局热键（{config.hotkey_lock} 穿透锁定 / {config.hotkey_screenshot} 干净截图 / "
+            f"{config.hotkey_mute} 静音目标 / {config.hotkey_visibility} 显隐窗口）"
+        )
+        self.hotkeys_check.setChecked(config.enable_global_hotkeys)
+        ui_form.addRow("全局热键：", self.hotkeys_check)
 
         notes_row = QHBoxLayout()
         self.notes_dir_edit = QLineEdit(config.notes_dir)
@@ -149,7 +162,7 @@ class SettingsDialog(QDialog):
         llm_form.addRow("模型名称：", self.model_edit)
 
         self.prompt_edit = QPlainTextEdit(config.summary_prompt)
-        self.prompt_edit.setMaximumHeight(110)
+        self.prompt_edit.setMaximumHeight(100)
         llm_form.addRow("总结提示词：", self.prompt_edit)
 
         retro_btn = QPushButton("选择历史 *_raw.md 文件立即补生成总结...")
@@ -170,7 +183,7 @@ class SettingsDialog(QDialog):
             self.model_status_label.setText("已就绪（离线可用）")
             self.model_status_label.setStyleSheet("color: #16a34a; font-weight: bold;")
         else:
-            self.model_status_label.setText("未下载（首次使用请点击右侧一键下载，约 230MB）")
+            self.model_status_label.setText("未下载（首次点击右侧走国内极速镜像，约 227MB）")
             self.model_status_label.setStyleSheet("color: #dc2626; font-weight: bold;")
 
     def update_download_progress(self, stage: str, ratio: float) -> None:
@@ -206,8 +219,10 @@ class SettingsDialog(QDialog):
             auto_mute_target=self.auto_mute_check.isChecked(),
             asr_threads=int(self.threads_spin.value()),
             max_utterance_seconds=float(self.max_utterance_spin.value()),
+            theme=str(self.theme_combo.currentData()),
             font_size=int(self.font_size_spin.value()),
             overlay_opacity=round(self.opacity_slider.value() / 100.0, 2),
+            enable_global_hotkeys=self.hotkeys_check.isChecked(),
             notes_dir=self.notes_dir_edit.text().strip() or "notes",
             llm_base_url=self.base_url_edit.text().strip(),
             llm_api_key=self.api_key_edit.text().strip(),
